@@ -29,7 +29,7 @@ void spike_ksa(struct spike_ctx *ctx, uint8_t *key, int key_len, uint8_t *nonce,
 
     for (i = 0; i < 256; i++) {
         k = nonce[i % nonce_len];
-        ctx->ACC = (ctx->ACC + ctx->S[ctx->S[k]]) & 0xFF;
+        ctx->ACC = (ctx->ACC + ctx->S[ctx->S[k]] + ctx->S[ctx->C]) & 0xFF;
         ctx->TMP = ctx->S[ctx->ACC];
         ctx->S[ctx->ACC] = ctx->S[k];
         ctx->S[k] = ctx->TMP;
