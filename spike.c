@@ -35,6 +35,7 @@ void spike_ksa(struct spike_ctx *ctx, uint8_t *key, int key_len, uint8_t *nonce,
         ctx->S[k] = ctx->TMP;
         ctx->C = (ctx->C + 1) & 0xFF;
     }
+    ctx->ACC = 0;
 }
 
 void spike_update(struct spike_ctx *ctx) {
